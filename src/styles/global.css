@@ -9,6 +9,14 @@
     .nav-link {
         @apply relative before:absolute before:bottom-0 before:left-0 before:h-0.5 before:w-0 before:bg-secondary before:transition-all before:ease-out before:duration-300 hover:before:w-full;
     }
+    
+    .card-number {
+        @apply w-full sm:w-1/6 h-full flex flex-col items-center justify-center gap-2 transition-transform duration-300;
+    }
+
+    .title-number {
+        @apply text-5xl font-bold text-secondary font-afacad;
+    }
 }
 
 @layer base {

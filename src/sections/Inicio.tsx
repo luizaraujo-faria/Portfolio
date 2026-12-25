@@ -6,7 +6,7 @@ import { Button } from '../components/ui/Button';
 export const Inicio = () => {
 
     return (
-        <section id='inicio' className="w-full h-screen bg-[url('../assets/images/Textura_Inicio_Claro.png')] bg-bottom-left bg-size-[200px] sm:bg-size-[600px] bg-no-repeat flex items-center justify-end">
+        <section id='inicio' className="w-full h-screen bg-[url('../assets/images/Textura_Inicio_Claro.svg')] bg-bottom-left bg-size-[200px] sm:bg-size-[700px] bg-no-repeat flex items-center justify-end">
 
             <div className='w-full sm:w-auto flex flex-col items-end gap-7 mt-56'>
                 <article>
