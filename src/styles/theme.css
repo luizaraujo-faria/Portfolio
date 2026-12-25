@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@theme{
+    /* CORES DA IDENTIDADE */
+    --color-primary: #C7DFC5;
+    --color-secondary: #35E68E;
+    --color-tertiary: #00291C;
+
+    /* CORES NEUTRAS */
+    --color-neutral-light: #F5F5F5;
+    --color-neutral-light-2: #F2F2F2;
+    --color-neutral-dark: #1F1F1F;
+    --color-neutral-dark-2: #272727;
+
+    /* TIPOGRAFIA */
+    --font-cinzel: "Cinzel", serif;
+    --font-afacad: "Afacad Flux", sans-serif;
+}
+
+/* TEMA CLARO */
+:root {
+    --background: #F4F4F4;
+    --foreground: #00291C;
+
+    --surface: #FFFFFF;
+    --surface-alt: #EAEAEA;
+
+    --muted: #626262;
+    --border: #C7DFC5;
+
+    --button-background: #00291C;
+    --button-foreground: #C7DFC5;
+}
+
+/* TEMA ESCURO */
+[data-theme="dark"] {
+    --background: #212121;
+    --foreground: #F4F4F4;
+
+    --surface: #292929;
+    --surface-alt: #303030;
+
+    --muted: #B5B5B5;
+    --border: #35E68E;
+
+    --button-background: #35E68E;
+    --button-foreground: #00291C;
+}
+
+/* Integração das variáveis com o Tailwind */
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-surface: var(--surface);
+    --color-surface-alt: var(--surface-alt);
+
+    --color-muted: var(--muted);
+    --color-border: var(--border);
+
+    --color-button: var(--button-background);
+    --color-button-text: var(--button-foreground);
+}
