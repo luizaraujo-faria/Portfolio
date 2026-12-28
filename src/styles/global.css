@@ -15,7 +15,7 @@
     }
 
     .title-number {
-        @apply text-5xl font-bold text-secondary font-afacad;
+        @apply text-5xl font-bold text-secondary dark:text-tertiary font-afacad;
     }
 }
 
@@ -24,17 +24,37 @@
     html {
         scroll-behavior: smooth;
     }
+    
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-tertiary;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-primary rounded-none;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-secondary;
+    }
 
     body {
         @apply bg-background text-foreground font-afacad;
     }
 
     h1, h2, h3, h4, h5, h6 {
-        @apply font-cinzel;
+        @apply font-cinzel text-titles;
+    }
+
+    p {
+        @apply text-foreground;
     }
     
     span {
-        @apply text-secondary
+        @apply text-secondary;
     }
 
     button {
@@ -51,7 +71,7 @@
 
     @media (prefers-reduced-motion: reduce) {
         html {
-            scroll-behavior: auto;
+            scroll-behavior: smooth;
         }
     }
 }

@@ -2,11 +2,21 @@ import IconGithub from '../assets/icons/Icon_GitHub.svg';
 import IconLinkedin from '../assets/icons/Icon_Linkedin.svg';
 import IconInstagram from '../assets/icons/Icon_Instagram.svg';
 import { Button } from '../components/ui/Button';
+import { useTheme } from '../hooks/useTheme';
+import wallpaperDark from "../assets/images/Textura_Inicio_Escuro.svg";
+import wallpaperLight from "../assets/images/Textura_Inicio_Claro.svg";
 
 export const Inicio = () => {
 
+    const {isDarkMode} = useTheme();
+
+    const wallpaper: string = isDarkMode ? wallpaperDark : wallpaperLight;
+
     return (
-        <section id='inicio' className="w-full h-screen bg-[url('../assets/images/Textura_Inicio_Claro.svg')] bg-bottom-left bg-size-[200px] sm:bg-size-[700px] bg-no-repeat flex items-center justify-end">
+        <section
+            style={{ backgroundImage: `url(${wallpaper})` }}
+            id='inicio' 
+            className={`w-full h-screen bg-bottom-left bg-size-[200px] sm:bg-size-[700px] bg-no-repeat flex items-center justify-end`}>
 
             <div className='w-full sm:w-auto flex flex-col items-end gap-7 mt-56'>
                 <article>
@@ -24,8 +34,8 @@ export const Inicio = () => {
                 </article>
 
                 <div className='w-19/20 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-5'>
-                    <Button title={'conheça-me'} className='bg-transparent border-2 border-tertiary text-tertiary hover:bg-tertiary hover:text-primary' />
-                    <Button title={'fale comigo'} className='hover:bg-secondary hover:text-tertiary' />
+                    <Button title={'conheça-me'} className={`border-2 ${isDarkMode ? 'border-secondary hover:bg-secondary hover:text-tertiary' : 'bg-transparent border-tertiary text-tertiary hover:bg-tertiary hover:text-primary'}`} />
+                    <Button title={'fale comigo'} className={` ${isDarkMode ? 'bg-primary text-tertiary hover:brightness-110' : 'bg-tertiary hover:bg-secondary text-primary hover:text-tertiary'}`} />
                 </div>
             </div>
         </section>

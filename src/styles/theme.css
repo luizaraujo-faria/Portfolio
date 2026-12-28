@@ -18,7 +18,8 @@
 /* TEMA CLARO */
 :root {
     --background: #F4F4F4;
-    --foreground: #00291C;
+    --foreground: #1f1f1f;
+    --titles: #00291C;
 
     --surface: #FFFFFF;
     --surface-alt: #EAEAEA;
@@ -32,8 +33,9 @@
 
 /* TEMA ESCURO */
 [data-theme="dark"] {
-    --background: #212121;
-    --foreground: #F4F4F4;
+    --background: #1f1f1f;
+    --foreground: #f4f4f4;
+    --titles: #C7DFC5;
 
     --surface: #292929;
     --surface-alt: #303030;
@@ -50,6 +52,7 @@
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
+    --color-titles: var(--titles);
 
     --color-surface: var(--surface);
     --color-surface-alt: var(--surface-alt);

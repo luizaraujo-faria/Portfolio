@@ -1,75 +1,48 @@
-# React + TypeScript + Vite
+# Portfólio de Luiz Henrique Araujo Farias
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- WebSite pessoal com propósito profissional e informativo sobre min, com foco apenas em informações essenciais 
+  sobre meus conhecimentos, projetos, serviços, formação acadêmica, redes sociais e meios de contato.
 
-Currently, two official plugins are available:
+# Estrutura do Site
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Página inicial para introdução prévia e receber os usuários, constituída por links de navegação dentro do site,
+  links para redes sociais e configuração de tema.
 
-## React Compiler
+- Página principal - contém todo o conteúdo principal do site, todas as informações sobre min.
+  
+  ├── Sessão "Sobre" - Apresentação pessoal, habilidades técnicas e curriculo( CV ).
+  ├── Sessão "Portfólio" - Sessão dinâmica entre Projetos pessoais, certificações e serviços oferecidos.
+  ├── Sessão "Contato" - Contato através de formulário para envio de email e links para redes sociais.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# Técnologias
 
-## Expanding the ESLint configuration
+- React.js (JavaScript)
+- TailwindCSS
+- HTML5
+- Git
+- Vite
+- ESLint
+- Prettier
+- Dotenv
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# Pastas
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- src/ - Arquivos principais do projeto.
+  
+    ├── assets/ - Arquivos de mídia (Imagens, icones, etc...).
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+        ├── icon/ - Icones do site.
+        ├── img/ - Imagens do site.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+    ├──components/ - Componetes da estrutura do site.
 
-```
+        ├── layout/ - Componentes de layout.
+        ├── ui/ - Componentes genéricos.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+    ├── pages/ - Páginas do site.
+            
+        ├── HomePage.jsx - Página incial para receber usuários.
+        ├── MainPage.jsx - Página com conteúdo principal do site.
+        ├── ThanksPage.jsx - Página de agradecimentos ao usuário após a realização de contato.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- public/ - Arquivos públicos.

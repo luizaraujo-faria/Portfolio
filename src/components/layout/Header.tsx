@@ -1,9 +1,11 @@
 import { useState } from "react";
 import ico_whatsapp from "../../assets/icons/Icon_wpp.svg"
+import { useTheme } from "../../hooks/useTheme";
 
 export const Header = () => {
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const { isDarkMode, toggleTheme } = useTheme();
 
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);
@@ -11,8 +13,9 @@ export const Header = () => {
 
     return (
         <header className="w-full h-26 flex items-center justify-between fixed z-50">
-
-            <img src="/Logo_1.svg" alt="Logo" />
+            
+            {isDarkMode ? (<img src="/Logo_2.svg" alt="Logo" />) : (<img src="/Logo_1.svg" alt="Logo" />)}
+            
 
             <div 
                 onClick={toggleMenu} 
@@ -34,13 +37,19 @@ export const Header = () => {
                     <img src={ico_whatsapp} alt="Whatsapp" />
                 </a>
 
-                <div className="w-22 h-8 bg-secondary rounded-full flex items-center p-0.5">
+                <div className={`w-22 h-8 ${isDarkMode ? 'bg-primary' : 'bg-secondary'} rounded-full flex items-center p-0.5 relative cursor-pointer`} onClick={toggleTheme}>
 
-                    <div className="w-7 h-7 bg-tertiary rounded-full flex items-center justify-center">
+                    <div className={`w-7 h-7 bg-tertiary rounded-full flex items-center justify-center transition-all duration-300 ${isDarkMode ? 'translate-x-[195%]' : ''}`}>
 
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-6 text-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={` size-6 text-secondary ${isDarkMode ? 'hidden' : ''}`}>
                             <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM7.758 17.303a.75.75 0 0 0-1.061-1.06l-1.591 1.59a.75.75 0 0 0 1.06 1.061l1.591-1.59ZM6 12a.75.75 0 0 1-.75.75H3a.75.75 0 0 1 0-1.5h2.25A.75.75 0 0 1 6 12ZM6.697 7.757a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 0 0-1.061 1.06l1.59 1.591Z" />
                         </svg>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={`size-5 text-primary ${isDarkMode ? 'block' : 'hidden'}`}>
+                            <path fillRule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clipRule="evenodd" />
+                        </svg>
+
+
                     </div>
                 </div>
             </nav>

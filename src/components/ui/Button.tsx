@@ -8,7 +8,7 @@ interface ButtonProps {
 export const Button = ({ title, className, onClick }: ButtonProps) => {
 
     return (
-        <button className={`w-full h-14 bg-tertiary text-primary text-2xl font-semibold transition-all duration-300 ${className}`} onClick={onClick}>
+        <button className={`w-full h-14 text-2xl font-semibold transition-all duration-300 ${className}`} onClick={onClick}>
             {title.toUpperCase()}
         </button>
     );
