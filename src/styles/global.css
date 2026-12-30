@@ -19,7 +19,7 @@
     }
 
     .subtitle{
-        @apply text-xl font-bold;
+        @apply text-lg lg:text-xl font-bold;
     }
 }
 
@@ -29,21 +29,17 @@
         scroll-behavior: smooth;
     }
     
-    ::-webkit-scrollbar {
+    /* ::-webkit-scrollbar {
         width: 10px;
     }
 
     ::-webkit-scrollbar-track {
-        @apply bg-tertiary;
+        @apply  bg-tertiary dark:bg-secondary;
     }
 
     ::-webkit-scrollbar-thumb {
-        @apply bg-primary rounded-none;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-        @apply bg-secondary;
-    }
+        @apply  bg-tertiary rounded-none;
+    } */
 
     body {
         @apply bg-background text-foreground font-afacad;
@@ -54,7 +50,7 @@
     }
 
     h2 {
-        @apply text-5xl font-bold;
+        @apply text-3xl lg:text-5xl font-bold;
     }
 
     p {
@@ -70,7 +66,7 @@
     }
     
     section, header, footer{
-        @apply p-12;
+        @apply p-8 lg:p-12;
     }
 
     ::selection {

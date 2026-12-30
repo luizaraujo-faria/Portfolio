@@ -4,7 +4,7 @@ import { useTheme } from "../../hooks/useTheme";
 
 export const Header = () => {
 
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [ilgenuOpen, setIlgenuOpen] = useState(false);
     const { isDarkMode, toggleTheme } = useTheme();
     const [isScrolled, setIsScrolled] = useState(false);
 
@@ -21,24 +21,24 @@ export const Header = () => {
     }, []);
 
     const toggleMenu = () => {
-        setIsMenuOpen(!isMenuOpen);
+        setIlgenuOpen(!ilgenuOpen);
     }
 
     return (
-        <header className={`w-full flex items-center justify-between fixed z-50 transition-all duration-500 ${isScrolled ? 'h-16 bg-neutral-light-2 dark:bg-neutral-dark-2' : 'bg-transparent h-36'}`}>
+        <header className={`w-full flex items-center justify-between fixed z-60 transition-all duration-500 ${isScrolled ? 'h-20 lg:h-16 bg-neutral-light-2 dark:bg-neutral-dark-2' : 'bg-transparent h-25 lg:h-36'}`}>
             
             {isDarkMode ? (<img src="/Logo_2.svg" alt="Logo" />) : (<img src="/Logo_1.svg" alt="Logo" />)}
             
 
             <div 
                 onClick={toggleMenu} 
-                className={`w-10 h-6 flex sm:hidden items-center justify-center relative before:absolute before:top-0 before:w-full before:h-0.5 before:bg-neutral-dark dark:before:bg-neutral-light before:transition-all before:duration-300 after:transition-all after:duration-300 after:absolute after:bottom-0 after:w-full after:h-0.5 after:bg-neutral-dark dark:after:bg-neutral-light ${isMenuOpen ? 'before:w-1/4 before:rotate-45 before:top-1/2 after:w-1/4 after:-rotate-42 after:bottom-1/2' : ''}`}>
+                className={`w-9 h-6 flex lg:hidden items-center justify-center relative before:absolute before:top-0 before:w-full before:h-0.5 before:bg-neutral-dark dark:before:bg-neutral-light before:transition-all before:duration-300 after:transition-all after:duration-300 after:absolute after:bottom-0 after:w-full after:h-0.5 after:bg-neutral-dark dark:after:bg-neutral-light ${ilgenuOpen ? 'before:w-1/4 before:rotate-45 before:top-1/2 after:w-1/4 after:-rotate-45 after:bottom-1/2' : ''}`}>
                 
-                <div className={`${isMenuOpen ? 'w-0' : 'w-full'} transition-all duration-300 absolute h-0.5 bg-neutral-dark dark:bg-neutral-light`}></div>
+                <div className={`${ilgenuOpen ? 'w-0' : 'w-full'} transition-all duration-300 absolute h-0.5 bg-neutral-dark dark:bg-neutral-light`}></div>
             </div>
 
-            <nav className={`absolute transition-all duration-300 ease-in ${isMenuOpen ? 'translate-x-0 sm:translate-x-0' : 'translate-x-full sm:translate-x-0'} w-full h-[86vh] bg-neutral-light dark:bg-neutral-dark p-8 mt-24 top-0 left-0 flex-col flex gap-y-10 z-50 sm:bg-transparent sm:dark:bg-transparent sm:mt-0 sm:p-0 sm:static sm:w-auto sm:h-auto sm:flex-row sm:flex sm:items-center sm:justify-center sm:gap-9`}>
-                <ul className="flex-col flex pt-5 sm:flex-row sm:pt-0 sm:items-center sm:justify-center gap-6">
+            <nav className={`absolute transition-all duration-300 ease-in ${ilgenuOpen ? 'translate-x-0 lg:translate-x-0' : 'translate-x-full lg:translate-x-0'} w-full h-[90vh] bg-neutral-light dark:bg-neutral-dark p-8 mt-20 top-0 left-0 flex-col flex gap-y-10 z-40 lg:bg-transparent lg:dark:bg-transparent lg:mt-0 lg:p-0 lg:static lg:w-auto lg:h-auto lg:flex-row lg:flex lg:items-center lg:justify-center lg:gap-9`}>
+                <ul className="flex-col flex pt-5 lg:flex-row lg:pt-0 lg:items-center lg:justify-center gap-6">
                     <li><a href="#inicio" className="text-xl font-normal nav-link">INÍCIO</a></li>
                     <li><a href="#sobre-mim" className="text-xl font-normal nav-link">SOBRE MIM</a></li>
                     <li><a href="#projetos" className="text-xl font-normal nav-link">PROJETOS</a></li>
@@ -47,7 +47,7 @@ export const Header = () => {
                 </ul>
 
                 <a href="https://wa.me/5511990076535" target="_blank" rel="noopener noreferrer">
-                    <IconWhatsapp className="size-8 text-tertiary dark:text-primary" />
+                    <IconWhatsapp className="size-8 text-tertiary dark:text-secondary" />
                 </a>
 
                 <div className={`w-22 h-8 ${isDarkMode ? 'bg-primary' : 'bg-secondary'} rounded-full flex items-center p-0.5 relative cursor-pointer`} onClick={toggleTheme}>

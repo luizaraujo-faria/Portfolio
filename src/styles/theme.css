@@ -29,6 +29,9 @@
 
     --button-background: #00291C;
     --button-foreground: #C7DFC5;
+
+    --scrollbar-track: #00291C;
+    --scrollbar-thumb: #35E68E;
 }
 
 /* TEMA ESCURO */
@@ -45,6 +48,9 @@
 
     --button-background: #35E68E;
     --button-foreground: #00291C;
+
+    --scrollbar-track: #35E68E;
+    --scrollbar-thumb: #00291C;
 }
 
 /* Integração das variáveis com o Tailwind */
@@ -62,4 +68,17 @@
 
     --color-button: var(--button-background);
     --color-button-text: var(--button-foreground);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 0x;
 }

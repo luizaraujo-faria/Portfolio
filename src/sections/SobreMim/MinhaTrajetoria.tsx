@@ -4,7 +4,7 @@ import { trajectory } from "../../data/trajetory";
 export const MinhaTrajetoria = () => {
 
     return (
-        <div className="w-[106.7%] h-fit flex flex-col items-center gap-20 p-12 pt-40 pb-50 bg-neutral-light-2 dark:bg-neutral-dark-2">
+        <div className="w-auto h-fit -mx-8 lg:-mx-12 flex flex-col items-center gap-20 p-8 lg:p-12 pt-20 pb-20 lg:pt-40 lg:pb-50 bg-neutral-light-2 dark:bg-neutral-dark-2">
             
             <article className="flex flex-col items-center">
                 <h2>Minha trajetória</h2>
@@ -14,10 +14,10 @@ export const MinhaTrajetoria = () => {
             <div className="w-full h-fit relative">
 
                 {/* Linha vertical */}
-                <div className="absolute h-[110%] top-0 bottom-0 left-4 md:left-1/2 -translate-x-1/2 w-0.5 bg-tertiary dark:bg-secondary"/>
+                <div className="absolute h-full lg:h-[110%] top-0 bottom-0 left-4 md:left-1/2 -translate-x-1/2 w-0.5 bg-tertiary dark:bg-secondary"/>
 
                 {/* Experiências */}
-                <div className="flex flex-col gap-10">
+                <div className="flex flex-col gap-20 lg:gap-15">
 
                     {trajectory.map((item, index) => {
 

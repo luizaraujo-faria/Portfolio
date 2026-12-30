@@ -5,7 +5,7 @@ import { QuemSou } from "./QuemSou";
 export const Sobre = () => {
 
     return (
-        <section className="w-full h-fit pt-40 pb-0 flex flex-col items-center gap-55">
+        <section id="sobre-mim" className="w-full h-fit pt-40 pb-0 flex flex-col items-center gap-30 lg:gap-55">
 
             <QuemSou />
             <MeusObjetivos />

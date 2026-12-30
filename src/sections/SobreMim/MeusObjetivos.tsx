@@ -42,7 +42,7 @@ export const MeusObjetivos = () => {
                 <p className="subtitle">PARA <span>EVOLUIR</span> COMO <span>PROFISSIONAL</span></p>
             </article>
 
-            <div className="w-full flex gap-5">
+            <div className="w-full flex flex-col lg:flex-row gap-5">
 
                 {objetivos.map((objetivo, index) => (
                     <Card
@@ -50,7 +50,7 @@ export const MeusObjetivos = () => {
                         title={objetivo.title}
                         description={objetivo.description}
                         icon={objetivo.icon}
-                        className="h-55"
+                        className="h-65 w-full lg:h-55"
                     />
                 ))}                
             </div>
