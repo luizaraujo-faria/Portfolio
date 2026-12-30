@@ -1,18 +1,31 @@
-import { useState } from "react";
-import ico_whatsapp from "../../assets/icons/Icon_wpp.svg"
+import { useEffect, useState } from "react";
+import IconWhatsapp from "../../assets/icons/Icon_wpp.svg?react"
 import { useTheme } from "../../hooks/useTheme";
 
 export const Header = () => {
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const { isDarkMode, toggleTheme } = useTheme();
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    const handleScroll = () => {
+        const scrollTop = window.scrollY;
+        setIsScrolled(scrollTop > 0);
+    }
+
+    useEffect(() => {
+        window.addEventListener('scroll', handleScroll);
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+        };
+    }, []);
 
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);
     }
 
     return (
-        <header className="w-full h-26 flex items-center justify-between fixed z-50">
+        <header className={`w-full flex items-center justify-between fixed z-50 transition-all duration-500 ${isScrolled ? 'h-16 bg-neutral-light-2 dark:bg-neutral-dark-2' : 'bg-transparent h-36'}`}>
             
             {isDarkMode ? (<img src="/Logo_2.svg" alt="Logo" />) : (<img src="/Logo_1.svg" alt="Logo" />)}
             
@@ -26,15 +39,15 @@ export const Header = () => {
 
             <nav className={`absolute transition-all duration-300 ease-in ${isMenuOpen ? 'translate-x-0 sm:translate-x-0' : 'translate-x-full sm:translate-x-0'} w-full h-[85vh] bg-neutral-light-2 p-8 mt-26 top-0 left-0 flex-col flex gap-y-10 z-50 sm:bg-transparent sm:mt-0 sm:p-0 sm:static sm:w-auto sm:h-auto sm:flex-row sm:flex sm:items-center sm:justify-center sm:gap-9`}>
                 <ul className="flex-col flex pt-5 sm:flex-row sm:pt-0 sm:items-center sm:justify-center gap-6">
-                    <li><a href="#inicio" className="text-2xl font-medium nav-link">INÍCIO</a></li>
-                    <li><a href="#sobre-mim" className="text-2xl font-medium nav-link">SOBRE MIM</a></li>
-                    <li><a href="#projetos" className="text-2xl font-medium nav-link">PROJETOS</a></li>
-                    <li><a href="#experiencia" className="text-2xl font-medium nav-link">EXPERIÊNCIA</a></li>
-                    <li><a href="#contato" className="text-2xl font-medium nav-link">CONTATO</a></li>
+                    <li><a href="#inicio" className="text-xl font-normal nav-link">INÍCIO</a></li>
+                    <li><a href="#sobre-mim" className="text-xl font-normal nav-link">SOBRE MIM</a></li>
+                    <li><a href="#projetos" className="text-xl font-normal nav-link">PROJETOS</a></li>
+                    <li><a href="#experiencia" className="text-xl font-normal nav-link">EXPERIÊNCIA</a></li>
+                    <li><a href="#contato" className="text-xl font-normal nav-link">CONTATO</a></li>
                 </ul>
 
                 <a href="https://wa.me/5511990076535" target="_blank" rel="noopener noreferrer">
-                    <img src={ico_whatsapp} alt="Whatsapp" />
+                    <IconWhatsapp className="size-8 text-tertiary dark:text-primary" />
                 </a>
 
                 <div className={`w-22 h-8 ${isDarkMode ? 'bg-primary' : 'bg-secondary'} rounded-full flex items-center p-0.5 relative cursor-pointer`} onClick={toggleTheme}>

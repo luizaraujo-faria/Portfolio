@@ -1,6 +1,6 @@
-import IconGithub from '../assets/icons/Icon_GitHub.svg';
-import IconLinkedin from '../assets/icons/Icon_Linkedin.svg';
-import IconInstagram from '../assets/icons/Icon_Instagram.svg';
+import IconLinkedin from "../assets/icons/Icon_Linkedin.svg?react"
+import IconInstagram from "../assets/icons/Icon_Instagram.svg?react"
+import IconGithub from "../assets/icons/Icon_GitHub.svg?react"
 import { Button } from '../components/ui/Button';
 import { useTheme } from '../hooks/useTheme';
 import wallpaperDark from "../assets/images/Textura_Inicio_Escuro.svg";
@@ -26,9 +26,15 @@ export const Inicio = () => {
                     <div className='flex flex-col gap-6 sm:gap-0 sm:flex-row items-center justify-between'>
                         <p className="text-xl flex-nowrap sm:text-3xl font-semibold text-center sm:text-start">E sou <span>desenvolvedor de Software</span></p>
                         <div className='flex gap-2'>
-                            <a href="https://github.com/luizaraujo-faria" target="_blank" rel="noopener noreferrer"><img src={IconGithub} alt="GitHub" /></a>
-                            <a href="https://www.linkedin.com/in/luizaraujo-tech/" target="_blank" rel="noopener noreferrer"><img src={IconLinkedin} alt="LinkedIn" /></a>
-                            <a href="https://www.instagram.com/sh4olin_12/" target="_blank" rel="noopener noreferrer"><img src={IconInstagram} alt="Instagram" /></a>
+                            <a href="https://github.com/luizaraujo-faria" target="_blank" rel="noopener noreferrer">
+                                <IconGithub className="size-6 text-tertiary dark:text-primary" />
+                            </a>
+                            <a href="https://www.linkedin.com/in/luizaraujo-tech/" target="_blank" rel="noopener noreferrer">
+                                <IconLinkedin className="size-6 text-tertiary dark:text-primary" />
+                            </a>
+                            <a href="https://www.instagram.com/sh4olin_12/" target="_blank" rel="noopener noreferrer">
+                                <IconInstagram className="size-6 text-tertiary dark:text-primary" />
+                            </a>
                         </div>
                     </div>
                 </article>
