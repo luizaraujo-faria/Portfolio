@@ -1,3 +1,4 @@
+import { Footer } from "./components/layout/Footer"
 import { Header } from "./components/layout/Header"
 import { Numbers } from "./components/ui/Numbers"
 import { Contato } from "./sections/Contato/SessaoContato"
@@ -15,6 +16,7 @@ function App() {
         <Sobre />
         <Contato />
       </main>
+      <Footer />
     </>
   )
 }
