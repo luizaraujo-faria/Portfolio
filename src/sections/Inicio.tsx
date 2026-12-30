@@ -5,12 +5,29 @@ import { Button } from '../components/ui/Button';
 import { useTheme } from '../hooks/useTheme';
 import wallpaperDark from "../assets/images/Textura_Inicio_Escuro.svg";
 import wallpaperLight from "../assets/images/Textura_Inicio_Claro.svg";
+import type { Rede } from "../types/Rede";
+import { RedesSociais } from "../components/ui/RedesSociais";
 
 export const Inicio = () => {
 
     const {isDarkMode} = useTheme();
 
     const wallpaper: string = isDarkMode ? wallpaperDark : wallpaperLight;
+
+    const redes: Rede[] = [
+        {
+            icon: <IconGithub />,
+            link: 'https://github.com/luizaraujo-faria'
+        },
+        {
+            icon: <IconLinkedin />,
+            link: 'https://www.linkedin.com/in/luizaraujo-tech/'
+        },
+        {
+            icon: <IconInstagram />,
+            link: 'https://www.instagram.com/sh4olin_12/'
+        }
+    ];
 
     return (
         <section
@@ -25,17 +42,8 @@ export const Inicio = () => {
                     
                     <div className='flex flex-col gap-6 lg:gap-0 lg:flex-row items-center justify-between'>
                         <p className="text-xl flex-nowrap lg:text-3xl font-semibold text-center lg:text-start">E sou <span>desenvolvedor de Software</span></p>
-                        <div className='flex gap-2'>
-                            <a href="https://github.com/luizaraujo-faria" target="_blank" rel="noopener noreferrer">
-                                <IconGithub className="size-6 text-tertiary dark:text-primary" />
-                            </a>
-                            <a href="https://www.linkedin.com/in/luizaraujo-tech/" target="_blank" rel="noopener noreferrer">
-                                <IconLinkedin className="size-6 text-tertiary dark:text-primary" />
-                            </a>
-                            <a href="https://www.instagram.com/sh4olin_12/" target="_blank" rel="noopener noreferrer">
-                                <IconInstagram className="size-6 text-tertiary dark:text-primary" />
-                            </a>
-                        </div>
+
+                        <RedesSociais redes={redes} className="size-6" />
                     </div>
                 </article>
 

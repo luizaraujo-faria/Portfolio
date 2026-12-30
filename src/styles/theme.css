@@ -17,7 +17,7 @@
 
 /* TEMA CLARO */
 :root {
-    --background: #F4F4F4;
+    --background: #f5f5f5;
     --foreground: #1f1f1f;
     --titles: #00291C;
 
@@ -37,7 +37,7 @@
 /* TEMA ESCURO */
 [data-theme="dark"] {
     --background: #1f1f1f;
-    --foreground: #f4f4f4;
+    --foreground: #f5f5f5;
     --titles: #C7DFC5;
 
     --surface: #292929;

@@ -1,5 +1,6 @@
 import { Header } from "./components/layout/Header"
 import { Numbers } from "./components/ui/Numbers"
+import { Contato } from "./sections/Contato/SessaoContato"
 import { Inicio } from "./sections/Inicio"
 import { Sobre } from "./sections/SobreMim/SessaoSobre"
 
@@ -12,6 +13,7 @@ function App() {
         <Inicio />
         <Numbers />
         <Sobre />
+        <Contato />
       </main>
     </>
   )
