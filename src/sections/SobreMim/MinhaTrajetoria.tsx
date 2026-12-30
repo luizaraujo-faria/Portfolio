@@ -1,5 +1,5 @@
 import { TimelineCard } from "../../components/ui/TimelineCard";
-import { trajectory } from "../../data/trajetory";
+import { trajectory } from "../../data/trajetoria";
 
 export const MinhaTrajetoria = () => {
 

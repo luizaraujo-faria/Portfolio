@@ -1,11 +1,6 @@
-export interface Trajectory {
-    id: number;
-    title: string;
-    description: string;
-    status: "Concluído" | "Em andamento";
-}
+import type { Trajetoria } from "../types/Trajetoria";
 
-export const trajectory: Trajectory[] = [
+export const trajetoria: Trajetoria[] = [
     {
         id: 1,
         title: "Etec Professor Basilides de Godoy",

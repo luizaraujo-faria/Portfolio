@@ -1,7 +1,7 @@
-import type { Trajectory } from "../../data/trajetory";
+import type { Trajetoria } from "../../types/Trajetoria";
 
 interface TimelineCardProps {
-    item: Trajectory;
+    item: Trajetoria;
     side: "left" | "right";
 }
 
