@@ -1,11 +1,48 @@
+import { Button } from "../../components/ui/Button";
+
 export const Form = () => {
 
     return (
         <form 
             action="" 
             method="" 
-            className="w-130 h-160 bg-neutral-light-2 dark:bg-neutral-dark-2">
+            className="w-140 h-fit flex flex-col gap-10 p-10 bg-neutral-light-2 dark:bg-neutral-dark-2 shadow-[6px_6px_0] shadow-secondary">
 
+            <div className="flex flex-col gap-6">
+                <label className="text-xl text-neutral-dark dark:text-neutral-light">
+                    Seu nome:
+                    <input 
+                        type="text" 
+                        placeholder="Nome completo"
+                        className="w-full h-14 p-2 text-xl font-normal bg-neutral-light text-neutral-dark dark:text-neutral-light dark:bg-neutral-dark active:outline-none focus:outline-none focus:border-secondary focus:border-2" />
+                </label>
+
+                <label className="text-xl text-neutral-dark dark:text-neutral-light">
+                    Seu email:
+                    <input 
+                        type="email" 
+                        placeholder="Ex: 'fulano@email.com'"
+                        className="w-full h-14 p-2 text-xl font-normal bg-neutral-light text-neutral-dark dark:text-neutral-light dark:bg-neutral-dark active:outline-none focus:outline-none focus:border-secondary focus:border-2" />
+                </label>
+
+                <label className="text-xl text-neutral-dark dark:text-neutral-light">
+                    Seu telefone:
+                    <input 
+                        type="tel" 
+                        placeholder="(xx) xxxx-xxxx"
+                        className="w-full h-14 p-2 text-xl font-normal bg-neutral-light text-neutral-dark dark:text-neutral-light dark:bg-neutral-dark active:outline-none focus:outline-none focus:border-secondary focus:border-2" />
+                </label>
+
+                <label className="text-xl text-neutral-dark dark:text-neutral-light">
+                    Assunto:
+                    <textarea 
+                        className="w-full h-50 p-2 text-xl resize-none bg-neutral-light text-neutral-dark dark:text-neutral-light dark:bg-neutral-dark active:outline-none focus:outline-none focus:border-secondary focus:border-2"
+                        name="" 
+                        id=""></textarea>
+                </label>
+            </div>
+
+            <Button title={"Enviar"} className=" text-neutral-light dark:text-neutral-dark bg-tertiary dark:bg-secondary" />
         </form>
     );
 };

@@ -36,7 +36,7 @@ export const Contato = () => {
     ];
 
     return (
-        <section id="contato" className="w-full h-fit flex flex-col">
+        <section id="contato" className="w-full h-fit flex flex-col pb-40">
 
             <div
                 style={{ backgroundImage: `url(${wallpaper})` }}
