@@ -17,6 +17,10 @@
     .title-number {
         @apply text-5xl font-bold text-secondary dark:text-tertiary font-afacad;
     }
+
+    .subtitle{
+        @apply text-xl font-bold;
+    }
 }
 
 @layer base {
@@ -47,6 +51,10 @@
 
     h1, h2, h3, h4, h5, h6 {
         @apply font-cinzel text-titles;
+    }
+
+    h2 {
+        @apply text-5xl font-bold;
     }
 
     p {
