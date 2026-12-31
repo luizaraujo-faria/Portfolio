@@ -1,5 +1,5 @@
 import { TimelineCard } from "../../components/ui/TimelineCard";
-import { trajectory } from "../../data/trajetoria";
+import { trajetoria } from "../../data/trajetoria";
 
 export const MinhaTrajetoria = () => {
 
@@ -19,7 +19,7 @@ export const MinhaTrajetoria = () => {
                 {/* Experiências */}
                 <div className="flex flex-col gap-20 lg:gap-15">
 
-                    {trajectory.map((item, index) => {
+                    {trajetoria.map((item, index) => {
 
                         const isRight = index % 2 === 0;
 

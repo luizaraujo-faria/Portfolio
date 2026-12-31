@@ -36,27 +36,27 @@ export const Contato = () => {
     ];
 
     return (
-        <section id="contato" className="w-full h-fit flex flex-col pb-40">
+        <section id="contato" className="w-full h-fit flex flex-col pb-10 lg:pb-40">
 
             <div
                 style={{ backgroundImage: `url(${wallpaper})` }}
-                className="w-auto h-80 -m-12 bg-tertiary dark:bg-secondary bg-position-[center_bottom] bg-size-[200px] lg:bg-size-[100%] bg-no-repeat">
+                className="w-auto h-40 lg:h-80 -m-8 lg:-m-12 bg-tertiary dark:bg-secondary bg-position-[center_bottom] bg-size-[120%] lg:bg-size-[100%] bg-no-repeat">
             </div>
 
-            <div className="w-full h-screen flex justify-between pb-20">
+            <div className="w-full h-fit lg:h-screen grid grid-rows-2 grid-cols-1 lg:flex lg:justify-between pb-20">
 
                 <Form />
 
-                <div className="flex flex-col items-end gap-18">
+                <div className="order-1 lg:order-2 flex flex-col items-center lg:items-end gap-18">
 
-                    <article className="pt-40 ">
+                    <article className="w-full pt-20 lg:pt-40 lg:w-auto">
                         <p className="subtitle text-start"><span>CONECTE-SE</span></p>
                         <h2>Fale comigo</h2>
                     </article>
 
                     <CanaisDiretos />
 
-                    <div className="w-fit flex flex-col items-end gap-5">
+                    <div className="lg:w-fit flex flex-col items-center lg:items-end gap-5">
                         <article className="w-full">
                             <h3 className="text-3xl font-bold text-nowrap">Redes sociais</h3>
                             <hr className="opacity-100 bg-secondary w-full border-none h-0.5" />

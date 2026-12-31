@@ -1,3 +1,6 @@
+*{
+    /* border: 1px solid black; */
+}
 @theme{
     /* CORES DA IDENTIDADE */
     --color-primary: #C7DFC5;
