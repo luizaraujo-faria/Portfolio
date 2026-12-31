@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import IconWhatsapp from "../../assets/icons/Icon_wpp.svg?react"
+import IconWhatsapp from "../../assets/icons/Icon_Wpp.svg?react"
 import { useTheme } from "../../hooks/useTheme";
 import Logo_1 from '../../assets/images/Logo_1.svg';
 import Logo_2 from '../../assets/images/Logo_2.svg';
