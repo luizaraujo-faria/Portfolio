@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&family=Cinzel:wght@400..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import "tailwindcss";
+@import "./theme.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer components {
+    .nav-link {
+        @apply relative before:absolute before:bottom-0 before:left-0 before:h-0.5 before:w-0 before:bg-secondary before:transition-all before:ease-out before:duration-300 hover:before:w-full;
+    }
+    
+    .card-number {
+        @apply w-full sm:w-1/6 h-full flex flex-col items-center justify-center gap-2 transition-transform duration-300;
+    }
+
+    .title-number {
+        @apply text-5xl font-bold text-secondary dark:text-tertiary font-afacad;
+    }
+
+    .subtitle{
+        @apply text-lg lg:text-xl font-bold;
+    }
+}
+
+@layer base {
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background text-foreground font-afacad;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-cinzel text-titles;
+    }
+
+    h2 {
+        @apply text-3xl lg:text-5xl font-bold;
+    }
+
+    p {
+        @apply text-foreground;
+    }
+    
+    span {
+        @apply text-secondary;
+    }
+
+    button {
+        @apply cursor-pointer;
+    }
+    
+    section, header, footer{
+        @apply p-8 lg:p-12;
+    }
+
+    ::selection {
+        @apply bg-tertiary text-primary;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+}

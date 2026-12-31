@@ -1,47 +1,84 @@
-import { useEffect, useState } from 'react';
-import MenuBar from './MenuBar';
-import Overlay from './Overlay';
-import images from '../../assets/images';
-import SocialIcons from '../ui/SocialIcons';
+import { useEffect, useState } from "react";
+import IconWhatsapp from "../../assets/icons/Icon_wpp.svg?react"
+import { useTheme } from "../../hooks/useTheme";
 
-interface HeaderProps {
-  className?: string;
-}
+export const Header = () => {
 
-const Header = ({ className }: HeaderProps) => {
-  const [menuStatus, setMenuStatus] = useState<string>('inactive');
-  const [scrolled, setScrolled] = useState<boolean>(false);
+    const [menuOpen, setMenuOpen] = useState(false);
+    const {isDarkMode, toggleTheme} = useTheme();
+    const [isScrolled, setIsScrolled] = useState(false);
 
-  const html = document.documentElement;
-  menuStatus === 'active' ? html.classList.add('overflow-hidden') : html.classList.remove('overflow-hidden');
-
-  const _headerScroll = useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 215);
+        const scrollTop = window.scrollY;
+        setIsScrolled(scrollTop > 0);
+    }
+
+    useEffect(() => {
+        window.addEventListener('scroll', handleScroll);
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+        };
+    }, []);
+
+    useEffect(() => {
+        document.documentElement.classList.toggle("overflow-hidden", menuOpen);
+
+        return () => {
+            document.documentElement.classList.remove("overflow-hidden");
+        };
+    }, [menuOpen]);
+
+    const toggleMenu = () => {
+        setMenuOpen(!menuOpen);
+    }
+
+    const handleNavigation = () => {
+        document.documentElement.classList.remove("overflow-hidden");
+        setMenuOpen(false);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    return (
+        <header className={`w-full flex items-center justify-between fixed z-60 transition-all duration-500 ${isScrolled ? 'h-20 lg:h-16 bg-neutral-light-2 dark:bg-neutral-dark-2' : 'bg-transparent h-25 lg:h-36'}`}>
+            
+            {isDarkMode ? (<img src="/Logo_2.svg" alt="Logo" />) : (<img src="/Logo_1.svg" alt="Logo" />)}
+            
 
-    return () => removeEventListener('scroll', handleScroll);
-  }, []);
+            <div 
+                onClick={toggleMenu} 
+                className={`w-9 h-6 flex lg:hidden items-center justify-center relative before:absolute before:top-0 before:w-full before:h-0.5 before:bg-neutral-dark dark:before:bg-neutral-light before:transition-all before:duration-300 after:transition-all after:duration-300 after:absolute after:bottom-0 after:w-full after:h-0.5 after:bg-neutral-dark dark:after:bg-neutral-light ${menuOpen ? 'before:w-1/4 before:rotate-45 before:top-1/2 after:w-1/4 after:-rotate-45 after:bottom-1/2' : ''}`}>
+                
+                <div className={`${menuOpen ? 'w-0' : 'w-full'} transition-all duration-300 absolute h-0.5 bg-neutral-dark dark:bg-neutral-light`}></div>
+            </div>
 
-  return (
-    <header className={`w-full transition-all duration-300 ${scrolled ? 'h-12 bg-black shadow-[0px_0px_10px_] shadow-[#0f0f0f27] dark:bg-white' : 'h-28 bg-linear-to-t from-b to-95% to-black from-5% from-transparent '} fixed z-40 flex items-center justify-between p-10 lg:p-8 ${className}`}>
-      <MenuBar scrolled={scrolled} className={`${menuStatus === 'active' ? 'translate-x-[0%]' : 'translate-x-[-125%]'}`} />
-      <Overlay className={`${menuStatus === 'active' ? 'block z-30' : 'hidden -z-50'}`} />
+            <nav className={`absolute transition-all duration-300 ease-in ${menuOpen ? 'translate-x-0 lg:translate-x-0' : 'translate-x-full lg:translate-x-0'} w-full h-[90vh] bg-neutral-light dark:bg-neutral-dark p-8 mt-20 top-0 left-0 flex-col flex gap-y-10 z-40 lg:bg-transparent lg:dark:bg-transparent lg:mt-0 lg:p-0 lg:static lg:w-auto lg:h-auto lg:flex-row lg:flex lg:items-center lg:justify-center lg:gap-9`}>
+                <ul className="flex-col flex pt-5 lg:flex-row lg:pt-0 lg:items-center lg:justify-center gap-6">
+                    <li><a href="#inicio" onClick={handleNavigation} className="text-xl font-normal nav-link">INÍCIO</a></li>
+                    <li><a href="#sobre-mim" onClick={handleNavigation} className="text-xl font-normal nav-link">SOBRE MIM</a></li>
+                    <li><a href="#projetos" onClick={handleNavigation} className="text-xl font-normal nav-link">PROJETOS</a></li>
+                    <li><a href="#experiencia" onClick={handleNavigation} className="text-xl font-normal nav-link">EXPERIÊNCIA</a></li>
+                    <li><a href="#contato" onClick={handleNavigation} className="text-xl font-normal nav-link">CONTATO</a></li>
+                </ul>
 
-      <menu id="menu" onClick={() => setMenuStatus(menuStatus === 'inactive' ? 'active' : 'inactive')} className={`w-7 h-4 relative z-50 flex items-center justify-center cursor-pointer ${scrolled ? 'dark:brightness-0' : ''}`}>
-        <div
-          id="menu-line"
-          className={`w-full h-0.5 transition-all duration-75 bg-primary ${menuStatus === 'active' ? 'invisible dark:bg-black before:visible before:rotate-[43deg] before:top-2/4 dark:before:bg-black after:visible after:bottom-2/5 after:rotate-[-43deg] dark:after:bg-black' : 'visible'} before:transition-all before:duration-300 before:content-[""] before:absolute before:w-full before:h-0.5 before:bg-primary before:top-0 after:transition-all after:duration-300 after:content-[""] after:absolute after:w-full after:h-0.5 after:bg-primary after:bottom-0`}
-        ></div>
-      </menu>
+                <a href="https://wa.me/5511990076535" target="_blank" rel="noopener noreferrer">
+                    <IconWhatsapp className="size-8 text-tertiary dark:text-secondary" />
+                </a>
 
-      <img src={images.Logo} className={`size-20 md:size-24 md:ml-10 ${scrolled ? 'dark:brightness-0' : ''}`} alt="Logotipo-Luiz" loading="lazy" />
+                <div className={`w-22 h-8 ${isDarkMode ? 'bg-primary' : 'bg-secondary'} rounded-full flex items-center p-0.5 relative cursor-pointer`} onClick={toggleTheme}>
 
-      <SocialIcons scrolled={scrolled} />
-    </header>
-  );
+                    <div className={`w-7 h-7 bg-tertiary rounded-full flex items-center justify-center transition-all duration-300 ${isDarkMode ? 'translate-x-[195%]' : ''}`}>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={` size-6 text-secondary ${isDarkMode ? 'hidden' : ''}`}>
+                            <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM7.758 17.303a.75.75 0 0 0-1.061-1.06l-1.591 1.59a.75.75 0 0 0 1.06 1.061l1.591-1.59ZM6 12a.75.75 0 0 1-.75.75H3a.75.75 0 0 1 0-1.5h2.25A.75.75 0 0 1 6 12ZM6.697 7.757a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 0 0-1.061 1.06l1.59 1.591Z" />
+                        </svg>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={`size-5 text-primary ${isDarkMode ? 'block' : 'hidden'}`}>
+                            <path fillRule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clipRule="evenodd" />
+                        </svg>
+
+
+                    </div>
+                </div>
+            </nav>
+        </header>
+    );
 };
-
-export default Header;

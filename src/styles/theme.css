@@ -1,0 +1,87 @@
+*{
+    /* border: 1px solid black; */
+}
+@theme{
+    /* CORES DA IDENTIDADE */
+    --color-primary: #C7DFC5;
+    --color-secondary: #35E68E;
+    --color-tertiary: #00291C;
+
+    /* CORES NEUTRAS */
+    --color-neutral-light: #F5F5F5;
+    --color-neutral-light-2: #F2F2F2;
+    --color-neutral-dark: #1F1F1F;
+    --color-neutral-dark-2: #272727;
+
+    /* TIPOGRAFIA */
+    --font-cinzel: "Cinzel", serif;
+    --font-afacad: "Afacad Flux", sans-serif;
+}
+
+/* TEMA CLARO */
+:root {
+    --background: #f5f5f5;
+    --foreground: #1f1f1f;
+    --titles: #00291C;
+
+    --surface: #FFFFFF;
+    --surface-alt: #EAEAEA;
+
+    --muted: #626262;
+    --border: #C7DFC5;
+
+    --button-background: #00291C;
+    --button-foreground: #C7DFC5;
+
+    --scrollbar-track: #00291C;
+    --scrollbar-thumb: #35E68E;
+}
+
+/* TEMA ESCURO */
+[data-theme="dark"] {
+    --background: #1f1f1f;
+    --foreground: #f5f5f5;
+    --titles: #C7DFC5;
+
+    --surface: #292929;
+    --surface-alt: #303030;
+
+    --muted: #B5B5B5;
+    --border: #35E68E;
+
+    --button-background: #35E68E;
+    --button-foreground: #00291C;
+
+    --scrollbar-track: #35E68E;
+    --scrollbar-thumb: #00291C;
+}
+
+/* Integração das variáveis com o Tailwind */
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-titles: var(--titles);
+
+    --color-surface: var(--surface);
+    --color-surface-alt: var(--surface-alt);
+
+    --color-muted: var(--muted);
+    --color-border: var(--border);
+
+    --color-button: var(--button-background);
+    --color-button-text: var(--button-foreground);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 0x;
+}
