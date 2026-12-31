@@ -5,14 +5,14 @@ import { conhecimentos } from "../../data/conhecimento";
 export const Conhecimentos = () => {
 
     return (
-        <div className="w-full h-180 flex flex-col items-center gap-30 mt-15">
+        <div className="w-full h-fit flex flex-col items-center gap-20 lg:gap-30 mt-15">
             
             <article className="text-center">
                 <p className="subtitle"><span>TECNOLOGIAS</span> & <span>FERRAMENTAS</span></p>
                 <h2>Conhecimentos</h2>
             </article>
 
-            <div className="w-full grid grid-cols-3 grid-rows-2 gap-5">
+            <div className="w-full grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-2 gap-5">
                 
                 {conhecimentos.map((con) => (
                     <Card 

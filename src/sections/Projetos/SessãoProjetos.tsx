@@ -5,7 +5,7 @@ export const Projetos = () => {
     return (
         <section id="projetos" className="w-full h-fit flex flex-col">
 
-            <div className="w-auto h-150 lg:h-100 -mx-8 -mt-8 lg:-mx-12 lg:-mt-12 p-8 lg:p-12 gap-10 flex flex-col justify-center bg-tertiary dark:bg-primary">
+            <div className="w-auto h-140 lg:h-100 -mx-8 -mt-8 lg:-mx-12 lg:-mt-12 p-8 lg:p-12 gap-10 flex flex-col justify-center bg-tertiary dark:bg-primary">
 
                 <article>
                     <p className="subtitle text-neutral-light dark:text-neutral-dark">DO <span>CONHECIMENTO</span> À <span>PRÁTICA</span></p>
@@ -19,7 +19,7 @@ export const Projetos = () => {
                 </article>
             </div>
 
-            <div className="w-auto h-[115vh] lg:h-screen relative flex items-center justify-center -mx-8 -mb-8 lg:-mx-12 lg:-mb-12 bg-linear-[to_bottom,#35E68E_0%,#7EE3A9_30%,#A2E1B7_50%,#B5E0BE_78%,#C7DFC5_100%]">
+            <div className="w-auto h-screen relative flex items-center justify-center -mx-8 -mb-8 lg:-mx-12 lg:-mb-12 bg-linear-[to_bottom,#35E68E_0%,#7EE3A9_30%,#A2E1B7_50%,#B5E0BE_78%,#C7DFC5_100%]">
 
                 <CarrosselProjetos />
             </div>

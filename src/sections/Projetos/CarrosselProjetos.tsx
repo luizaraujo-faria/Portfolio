@@ -17,7 +17,7 @@ export const CarrosselProjetos = () => {
     return (
         <div className="w-full lg:w-11/12 overflow-hidden flex flex-col items-center gap-6">
 
-            <div className="relative w-full h-140 md:h-115 lg:h-150">
+            <div className="relative w-full h-150 md:h-115 lg:h-150">
 
                 {projetos.map((projeto, index) => {
 
