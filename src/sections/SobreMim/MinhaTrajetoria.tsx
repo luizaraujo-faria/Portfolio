@@ -13,10 +13,8 @@ export const MinhaTrajetoria = () => {
 
             <div className="w-full h-fit relative">
 
-                {/* Linha vertical */}
                 <div className="absolute h-full lg:h-[110%] top-0 bottom-0 left-4 md:left-1/2 -translate-x-1/2 w-0.5 bg-tertiary dark:bg-secondary"/>
 
-                {/* Experiências */}
                 <div className="flex flex-col gap-20 lg:gap-15">
 
                     {trajetoria.map((item, index) => {
@@ -26,7 +24,6 @@ export const MinhaTrajetoria = () => {
                         return (
                             <div key={item.id} className="relative grid items-center grid-cols-[2rem_1fr] md:grid-cols-[1fr_3rem_1fr]">
 
-                                {/* Marcador circular */}
                                 <div className="col-start-1 md:col-start-2 row-start-1 flex justify-center z-10">
                                     
                                     <div className="size-8 rounded-full border-2 border-tertiary dark:border-secondary bg-neutral-light-2 dark:bg-neutral-dark-2 flex items-center justify-center">
@@ -35,7 +32,6 @@ export const MinhaTrajetoria = () => {
                                     </div>
                                 </div>
 
-                                {/* Card da experiência */}
                                 <div className={`col-start-2 row-start-1
                                         ${isRight
                                             ? "md:col-start-3"

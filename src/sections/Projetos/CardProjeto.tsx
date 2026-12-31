@@ -1,3 +1,4 @@
+import { Flag } from "../../components/ui/Flag";
 import type { Projeto } from "../../data/projetos";
 
 interface CardProjetoProps {
@@ -19,16 +20,13 @@ export const CardProjeto = ({ projeto }: CardProjetoProps) => {
                 <div className="flex flex-col justify-between gap-4">
 
                     <div className="flex flex-wrap content-start gap-1 border-t-6 border-primary pt-4">
-
                         {projeto.tecnologias.map(tecnologia => (
-                            <span
-                                key={tecnologia}
-                                className="bg-tertiary dark:bg-secondary text-neutral-light dark:text-neutral-dark rounded-full px-4 py-0.5 text-sm font-semibold"
-                            >
-                                {tecnologia}
-                            </span>
+                            <Flag 
+                                key={tecnologia} 
+                                content={tecnologia} 
+                                className=" px-4 py-0.5 text-sm"
+                            />
                         ))}
-
                     </div>
 
                     <a

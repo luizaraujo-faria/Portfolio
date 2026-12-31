@@ -9,7 +9,7 @@ interface CardProps {
 export const Card = ({ title, description, icon, className, children }: CardProps) => {
 
     return (
-        <div className={`flex flex-col gap-10 p-5 shadow-secondary shadow-[6px_6px_0] bg-neutral-light-2 dark:bg-neutral-dark-2 ${className}`}>
+        <div className={`flex flex-col p-5 shadow-secondary shadow-[6px_6px_0] bg-neutral-light-2 dark:bg-neutral-dark-2 ${className}`}>
             <div className="size-9 bg-secondary flex items-center justify-center text-tertiary">
                 {icon}
             </div>
