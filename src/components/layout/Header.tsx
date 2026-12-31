@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import IconWhatsapp from "../../assets/icons/Icon_wpp.svg?react"
 import { useTheme } from "../../hooks/useTheme";
+import Logo_1 from '../../assets/images/Logo_1.svg';
+import Logo_2 from '../../assets/images/Logo_2.svg';
 
 export const Header = () => {
 
@@ -40,7 +42,7 @@ export const Header = () => {
     return (
         <header className={`w-full flex items-center justify-between fixed z-60 transition-all duration-500 ${isScrolled ? 'h-20 lg:h-16 bg-neutral-light-2 dark:bg-neutral-dark-2' : 'bg-transparent h-25 lg:h-36'}`}>
             
-            {isDarkMode ? (<img src="/Logo_2.svg" alt="Logo" />) : (<img src="/Logo_1.svg" alt="Logo" />)}
+            {isDarkMode ? (<img src={Logo_2} alt="Logo" />) : (<img src={Logo_1} alt="Logo" />)}
             
 
             <div 
