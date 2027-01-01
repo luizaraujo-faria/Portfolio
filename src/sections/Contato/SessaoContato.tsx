@@ -18,20 +18,24 @@ export const Contato = () => {
 
     const redes: Rede[] = [
         {
-            icon: <IconWhatsapp className="size-6" />,
-            link: 'https://wa.me/5511990076535'
+            icon: <IconWhatsapp className="size-6" aria-hidden="true" />,
+            link: 'https://wa.me/5511990076535',
+            label: "Fale comigo pelo Whatsapp"
         },
         {
-            icon: <IconGithub className="size-6" />,
-            link: 'https://github.com/luizaraujo-faria'
+            icon: <IconGithub className="size-6" aria-hidden="true" />,
+            link: 'https://github.com/luizaraujo-faria',
+            label: "Acessar Github."
         },
         {
-            icon: <IconLinkedin className="size-6" />,
-            link: 'https://www.linkedin.com/in/luizaraujo-tech/'
+            icon: <IconLinkedin className="size-6" aria-hidden="true" />,
+            link: 'https://www.linkedin.com/in/luizaraujo-tech/',
+            label: "Acessar Linkedin."
         },
         {
-            icon: <IconInstagram className="size-6" />,
-            link: 'https://www.instagram.com/sh4olin_12/'
+            icon: <IconInstagram className="size-6" aria-hidden="true" />,
+            link: 'https://www.instagram.com/sh4olin_12/',
+            label: "Acessar Instagram."
         },
     ];
 

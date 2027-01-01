@@ -16,16 +16,19 @@ export const Inicio = () => {
 
     const redes: Rede[] = [
         {
-            icon: <IconGithub />,
-            link: 'https://github.com/luizaraujo-faria'
+            icon: <IconGithub aria-hidden="true" />,
+            link: 'https://github.com/luizaraujo-faria',
+            label: "Acessar Github."
         },
         {
-            icon: <IconLinkedin />,
-            link: 'https://www.linkedin.com/in/luizaraujo-tech/'
+            icon: <IconLinkedin aria-hidden="true" />,
+            link: 'https://www.linkedin.com/in/luizaraujo-tech/',
+            label: "Acessar Linkedin"
         },
         {
-            icon: <IconInstagram />,
-            link: 'https://www.instagram.com/sh4olin_12/'
+            icon: <IconInstagram aria-hidden="true" />,
+            link: 'https://www.instagram.com/sh4olin_12/',
+            label: "Acessar Instagram"
         }
     ];
 

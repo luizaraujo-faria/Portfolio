@@ -61,7 +61,12 @@ export const Header = () => {
                     <li><a href="#contato" onClick={handleNavigation} className="text-xl font-normal nav-link">CONTATO</a></li>
                 </ul>
 
-                <a href="https://wa.me/5511990076535" target="_blank" rel="noopener noreferrer">
+                <a 
+                    href="https://wa.me/5511990076535" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    aria-label="Fale comigo pelo Whatsapp"
+                    >
                     <IconWhatsapp className="size-8 text-tertiary dark:text-secondary" />
                 </a>
 

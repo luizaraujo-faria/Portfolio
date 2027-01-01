@@ -9,7 +9,7 @@ export const Numbers = () => {
             className={`w-full h-85 lg:h-46 ${isDarkMode ? 'bg-secondary' : 'bg-tertiary'} grid grid-cols-2 grid-rows-2 place-items-center justify-items-center lg:flex lg:items-center lg:justify-center gap-4 lg:gap-10 p-2 lg:p-6`}>
 
             <div className="card-number">
-                <h3 className="title-number">50+</h3>
+                <h3 className="title-number">15+</h3>
                 <article className="w-full flex items-center justify-center flex-col text-center">
                     <span className="text-sm font-bold flex-nowrap lg:text-xl dark:text-neutral-dark">Projetos desenvolvidos</span>
                     <p className="text-sm font-normal flex-nowrap lg:text-lg text-primary dark:text-neutral-dark">Pessoais e profissionais.</p>

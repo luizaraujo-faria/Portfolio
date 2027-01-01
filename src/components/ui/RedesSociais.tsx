@@ -14,7 +14,8 @@ export const RedesSociais = ({redes, className}: RedesSociaisProps) => {
                 <a 
                     key={i} href={rede.link} 
                     target="_blank" 
-                    rel="noopener noreferrer" 
+                    rel="noopener noreferrer"
+                    aria-label={rede.label}
                     className={`text-tertiary dark:text-primary ${className}`}>
                     {rede.icon}
                 </a>

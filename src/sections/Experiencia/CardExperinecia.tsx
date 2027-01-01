@@ -24,7 +24,7 @@ export const CardExperiencia = ({status, titulo, duracao, ocupacao}: CardExperie
                 {status} - <span className="dark:text-primary dark:bg-tertiary px-0.5 lg:dark:px-2">{duracao}</span>
             </p>
 
-            <h3 className="text-3xl font-afacad font-bold text-primary dark:text-tertiary">{titulo}</h3>
+            <h4 className="text-3xl font-afacad font-bold text-primary dark:text-tertiary">{titulo}</h4>
 
             <p className="text-xl text-neutral-light dark:text-neutral-dark font-semibold flex items-center gap-2">{ocupacao}</p>
         </div>
